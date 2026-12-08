@@ -9,7 +9,13 @@ public interface SellerDao {
 
     void insert(Seller obj);
     void update(Seller obj);
+
+    void deleteById(int obj);
+
+    void deleteById(Integer id);
+
     void deleteById(Seller obj);
+
     Seller findById(Integer id);
     List<Seller> findAll();
     List<Seller> findByDepartment(Department department);
