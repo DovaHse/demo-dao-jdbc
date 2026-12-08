@@ -1,7 +1,9 @@
 import model.Department;
 import model.Seller;
 import model.dao.DaoFactory;
+import model.dao.DepartmentDaoJDBC;
 import model.dao.SellerDao;
+import model.dao.DepartmentDao;
 
 import java.util.Date;
 import java.util.List;
@@ -10,6 +12,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 
+        /*
         SellerDao sellerDao = DaoFactory.createSellerDao();
 
         System.out.println("=== TEST 1: seller findById ===");
@@ -48,5 +51,13 @@ public class Main {
         System.out.println("Delete completed");
 
         sc.close();
+
+        */
+        DepartmentDaoJDBC departmentDao = (DepartmentDaoJDBC) DaoFactory.createDepartmentDao();
+
+        System.out.println("=== TEST 1: Department findById ===");
+        Department department = departmentDao.findById(2);
+        System.out.println(department);
+
     }
 }
