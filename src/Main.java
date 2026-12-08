@@ -53,11 +53,13 @@ public class Main {
         sc.close();
 
         */
-        DepartmentDaoJDBC departmentDao = (DepartmentDaoJDBC) DaoFactory.createDepartmentDao();
+        DepartmentDao departmentDao = DaoFactory.createDepartmentDao();
 
         System.out.println("=== TEST 1: Department findById ===");
         Department department = departmentDao.findById(2);
         System.out.println(department);
+
+        System.out.println("=== TEST 2: Department findAll ===");
 
     }
 }

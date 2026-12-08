@@ -47,10 +47,8 @@ public class DepartmentDaoJDBC implements DepartmentDao{
             rs = st.executeQuery();
             if (rs.next()) {
                 instantiateDepartment(rs);
-                Department dep = new Department();
-                dep.setId(rs.getInt("Id"));
-                dep.setName(rs.getString("Name"));
-                return dep;
+
+                return instantiateDepartment(rs);
             }
             return null;
         }
