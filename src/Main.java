@@ -72,6 +72,7 @@ public class Main {
 
         */
 
+        /*
         System.out.println("\n=== TEST 4: Department Delete ===");
         System.out.println("Enter id for delete test: ");
         Scanner sc = new Scanner(System.in);
@@ -80,5 +81,13 @@ public class Main {
         System.out.println("Delete completed! ");
 
         sc.close();
+
+
+         */
+        System.out.println("\n=== TEST 5: Department Update ===");
+        department = departmentDao.findById(4);
+        department.setName("CSI");
+        departmentDao.update(department);
+        System.out.println("Update completed!");
     }
 }

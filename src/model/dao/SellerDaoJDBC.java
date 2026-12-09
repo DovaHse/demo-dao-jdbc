@@ -65,7 +65,7 @@ public class SellerDaoJDBC implements SellerDao{
         PreparedStatement st = null;
         try{
             st = conn.prepareStatement(
-                    "UPDATE seller "
+                         "UPDATE seller "
                             + "SET NAME = ?, Email = ?, BirthDate = ?, BaseSalary = ?, DepartmentId = ? "
                             + "WHERE Id = ? ");
 
