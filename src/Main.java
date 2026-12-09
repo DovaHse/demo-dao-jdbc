@@ -64,15 +64,21 @@ public class Main {
         for (Department dt : dep){
             System.out.println(dt);
         }
-
+        /*
         System.out.println("\n=== TEST 3: Department Insert ===");
         Department nDepartment = new Department(null, "Forensics");
         departmentDao.insert(nDepartment);
         System.out.println("Inserted! " + nDepartment.getName() + " " + nDepartment.getId());
 
+        */
 
-        System.out.println("\n=== TEST 3: Department Delete ===");
-        
+        System.out.println("\n=== TEST 4: Department Delete ===");
+        System.out.println("Enter id for delete test: ");
+        Scanner sc = new Scanner(System.in);
+        int id = sc.nextInt();
+        departmentDao.deleteById(id);
+        System.out.println("Delete completed! ");
 
+        sc.close();
     }
 }
