@@ -8,6 +8,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class DepartmentDaoJDBC implements DepartmentDao{
@@ -46,7 +47,6 @@ public class DepartmentDaoJDBC implements DepartmentDao{
             st.setInt(1, id);
             rs = st.executeQuery();
             if (rs.next()) {
-                instantiateDepartment(rs);
 
                 return instantiateDepartment(rs);
             }
@@ -72,6 +72,31 @@ public class DepartmentDaoJDBC implements DepartmentDao{
 
     @Override
     public List<Department> findAll() {
-        return List.of();
+        PreparedStatement st = null;
+        ResultSet rs = null;
+
+        List<Department> finder = new ArrayList<>();
+
+        try {
+            st = conn.prepareStatement(
+                    "SELECT * FROM department "
+                    + "ORDER BY Name ");
+
+            rs = st.executeQuery();
+            while (rs.next()){
+                finder.add(instantiateDepartment(rs));
+            }
+
+        } catch (SQLException e){
+            throw new DbException(e.getMessage());
+        }
+        finally {
+            DB.closeStatement(st);
+            DB.closeResultSet(rs);
+        }
+
+
+
+        return finder;
     }
 }
