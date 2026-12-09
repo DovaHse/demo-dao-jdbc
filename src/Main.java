@@ -32,7 +32,7 @@ public class Main {
             System.out.println(obj);
         }
 
-        System.out.println("\n=== TEST 4: seller findAll ===");
+        System.out.println("\n=== TEST 4: seller Insert ===");
         Seller newSeller = new Seller(null, "Greg", "greg@gmail.com", new Date(), 4000.0, department);
         sellerDao.insert(newSeller);
         System.out.println("Inserted! New id = " + newSeller.getId());
@@ -64,6 +64,15 @@ public class Main {
         for (Department dt : dep){
             System.out.println(dt);
         }
+
+        System.out.println("\n=== TEST 3: Department Insert ===");
+        Department nDepartment = new Department(null, "Forensics");
+        departmentDao.insert(nDepartment);
+        System.out.println("Inserted! " + nDepartment.getName() + " " + nDepartment.getId());
+
+
+        System.out.println("\n=== TEST 3: Department Delete ===");
+        
 
     }
 }
